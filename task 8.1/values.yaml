@@ -1,0 +1,28 @@
+
+postgres:
+  user: model_user
+  password: model_pass
+  db: modeldb
+  storage: 20Gi
+  replicas: 1
+
+redis:
+  replicas: 1
+
+minio:
+  accessKey: minioadmin
+  secretKey: minioadmin123
+  replicas: 1
+
+modelApi:
+  v1:
+    image: model-api:v1
+    replicas: 3
+  v2:
+    image: model-api:v2
+    replicas: 2
+
+ingress:
+  enabled: true
+  host: api.example.com
+  canaryWeight: 20

@@ -1,0 +1,9 @@
+# Ignore the virtual environment folder
+venv/
+
+# Ignore the output database file we will create
+monitoring_db.db
+
+# Ignore any other local files
+*.log
+__pycache__/

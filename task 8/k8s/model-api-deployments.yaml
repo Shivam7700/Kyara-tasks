@@ -1,0 +1,68 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: model-api-v1
+  namespace: model-platform
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: model-api
+      version: v1
+  template:
+    metadata:
+      labels:
+        app: model-api
+        version: v1
+    spec:
+      containers:
+      - name: model-api
+        image: yourregistry/model-api:v1
+        env:
+        - name: DATABASE_URL
+          value: postgres://model_user:model_pass@postgres.model-platform.svc.cluster.local:5432/modeldb
+        - name: MODEL_VERSION
+          value: v1
+        ports:
+        - containerPort: 8000
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: model-api-v2
+  namespace: model-platform
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: model-api
+      version: v2
+  template:
+    metadata:
+      labels:
+        app: model-api
+        version: v2
+    spec:
+      containers:
+      - name: model-api
+        image: yourregistry/model-api:v2
+        env:
+        - name: DATABASE_URL
+          value: postgres://model_user:model_pass@postgres.model-platform.svc.cluster.local:5432/modeldb
+        - name: MODEL_VERSION
+          value: v2
+        ports:
+        - containerPort: 8000
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: model-api
+  namespace: model-platform
+spec:
+  selector:
+    app: model-api
+  ports:
+  - port: 80
+    targetPort: 8000

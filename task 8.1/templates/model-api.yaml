@@ -1,0 +1,42 @@
+
+{{- range $version, $cfg := .Values.modelApi }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: model-api-{{ $version }}
+  namespace: {{ $.Release.Namespace }}
+spec:
+  replicas: {{ $cfg.replicas }}
+  selector:
+    matchLabels:
+      app: model-api
+      version: {{ $version }}
+  template:
+    metadata:
+      labels:
+        app: model-api
+        version: {{ $version }}
+    spec:
+      containers:
+      - name: model-api
+        image: {{ $cfg.image }}
+        env:
+        - name: DATABASE_URL
+          value: postgres://{{ $.Values.postgres.user }}:{{ $.Values.postgres.password }}@postgres.{{ $.Release.Namespace }}.svc.cluster.local:5432/{{ $.Values.postgres.db }}
+        - name: MODEL_VERSION
+          value: {{ $version }}
+        ports:
+        - containerPort: 8000
+{{- end }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: model-api
+  namespace: {{ .Release.Namespace }}
+spec:
+  selector:
+    app: model-api
+  ports:
+  - port: 80
+    targetPort: 8000

@@ -1,0 +1,6 @@
+inference_id,model_version,inference_timestamp,input_data,prediction,true_label,feedback_timestamp
+1001,v1,2023-10-25 10:00:00,video1.mp4,"{'fight': 0.15, 'no_fight': 0.85}",no_fight,2023-10-25 10:05:00
+1002,v1,2023-10-25 10:02:00,video2.mp4,"{'fight': 0.87, 'no_fight': 0.13}",fight,2023-10-25 10:10:00
+1003,v2,2023-10-25 11:00:00,video3.mp4,"{'fight': 0.92, 'no_fight': 0.08}",fight,2023-10-25 11:30:00
+1004,v1,2023-10-25 12:00:00,video4.mp4,"{'fight': 0.04, 'no_fight': 0.96}",no_fight,2023-10-25 12:02:00
+1005,v2,2023-10-26 09:00:00,video5.mp4,"{'fight': 0.78, 'no_fight': 0.22}",no_fight,2023-10-26 09:05:00

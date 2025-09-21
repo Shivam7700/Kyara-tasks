@@ -1,0 +1,7 @@
+
+apiVersion: v2
+name: model-platform
+description: Helm chart for model versioning + A/B testing stack
+type: application
+version: 0.1.0
+appVersion: "1.0"
